@@ -21,7 +21,7 @@
     <title>Alpaga, le client Matrix.</title>
     <script type="module" crossorigin src="./assets/index--HwOhk_j.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-kkMdT7fI.css">
-    <link rel="stylesheet" href="./assets/sections-illustrees.css" />
+    <link rel="stylesheet" href="./assets/sections-illustrees.css?v=2" />
     <link rel="stylesheet" href="./assets/telechargements.css?v=3" />
   </head>
   <body>
@@ -256,24 +256,33 @@
           </div>
         </section>
 
-        <section class="faq section-with-art" id="faq" aria-labelledby="titre-faq" tabindex="-1">
-          <div>
-            <h2 id="titre-faq">FAQ</h2>
+        <section class="faq" id="faq" aria-labelledby="titre-faq" tabindex="-1">
+          <h2 id="titre-faq">FAQ</h2>
+          <div class="section-art section-art--faq">
+            <img src="./illustrations/alpaga-faq.webp" width="530" height="640" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="faq-questions">
             <details>
-              <summary>Puis-je utiliser mon compte Tchap&nbsp;?</summary>
+              <summary>
+                <span>Puis-je utiliser mon compte Tchap&nbsp;?</span>
+                <span class="faq-toggle" aria-hidden="true"></span>
+              </summary>
               <p>Oui. Alpaga est un client Matrix développé indépendamment de l’équipe Tchap. Il se connecte aux serveurs Tchap avec votre compte d’agent.</p>
             </details>
             <details>
-              <summary>Puis-je essayer Alpaga sans me connecter&nbsp;?</summary>
+              <summary>
+                <span>Puis-je essayer Alpaga sans me connecter&nbsp;?</span>
+                <span class="faq-toggle" aria-hidden="true"></span>
+              </summary>
               <p>Oui. Le mode démo de l’écran de connexion utilise des données fictives et fonctionne hors ligne.</p>
             </details>
             <details>
-              <summary>Sur quels ordinateurs Alpaga fonctionne-t-il&nbsp;?</summary>
+              <summary>
+                <span>Sur quels ordinateurs Alpaga fonctionne-t-il&nbsp;?</span>
+                <span class="faq-toggle" aria-hidden="true"></span>
+              </summary>
               <p>Alpaga est disponible pour Windows et pour les Mac à processeur Apple Silicon ou Intel.</p>
             </details>
-          </div>
-          <div class="section-art section-art--faq">
-            <img src="./illustrations/alpaga-faq.webp" width="530" height="640" alt="" loading="lazy" decoding="async" />
           </div>
         </section>
 

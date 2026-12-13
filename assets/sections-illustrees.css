@@ -1,8 +1,12 @@
-.section-with-art {
+.section-with-art,
+.faq {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(10rem, 24vw, 15.5rem);
-  align-items: center;
   gap: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section-with-art {
+  align-items: center;
 }
 
 .section-art {
@@ -32,11 +36,107 @@
 
 .section-art--faq {
   --art-max-height: 16rem;
+  grid-area: art;
+  align-self: start;
 }
 
 .section-art--faq::before {
   inset: -2.75rem -.75rem;
   background: radial-gradient(ellipse closest-side at 63% 39%, rgb(155 127 209 / 70%), rgb(130 101 183 / 48%) 56%, transparent);
+}
+
+.faq {
+  grid-template-areas:
+    "title art"
+    "questions art";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  row-gap: 1.125rem;
+}
+
+.faq h2 {
+  grid-area: title;
+  margin: 0;
+}
+
+.faq-questions {
+  grid-area: questions;
+  display: grid;
+  gap: .625rem;
+}
+
+.faq details {
+  border: 1px solid rgb(217 188 255 / 24%);
+  border-radius: .875rem;
+  background: #252b50;
+}
+
+.faq details[open] {
+  border-color: rgb(217 188 255 / 40%);
+  background: #2b3059;
+}
+
+.faq summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  min-height: 3.375rem;
+  padding: .65rem 1rem;
+  border-radius: inherit;
+  list-style: none;
+}
+
+.faq summary::marker {
+  content: "";
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:hover {
+  background-color: rgb(217 188 255 / 7%);
+}
+
+.faq summary:focus-visible {
+  outline-offset: 2px;
+}
+
+.faq-toggle {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: rgb(217 188 255 / 12%);
+  color: var(--lavender);
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+  grid-area: 1 / 1;
+  width: .625rem;
+  border-top: 2px solid currentColor;
+  content: "";
+}
+
+.faq-toggle::after {
+  transform: rotate(90deg);
+}
+
+.faq details[open] .faq-toggle {
+  background: rgb(217 188 255 / 22%);
+}
+
+.faq details[open] .faq-toggle::after {
+  display: none;
+}
+
+.faq details p {
+  padding: 0 1rem 1rem;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 @media (max-width: 36em) {
@@ -50,7 +150,25 @@
     width: min(100%, 14rem);
   }
 
+  .faq {
+    grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 23vw, 7.5rem);
+    grid-template-areas:
+      "title art"
+      "questions questions";
+    grid-template-rows: auto auto;
+    gap: .75rem;
+  }
+
+  .faq h2 {
+    align-self: center;
+  }
+
   .section-art--faq {
-    --art-max-height: 11rem;
+    --art-max-height: 6.5rem;
+    width: 100%;
+  }
+
+  .section-art--faq::before {
+    inset: -1rem -.5rem;
   }
 }
