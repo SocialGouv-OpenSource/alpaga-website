@@ -19,7 +19,8 @@
     <meta property="og:image:alt" content="L’alpaga à l’air blasé devant son ordinateur orné d’une carotte croquée, sur fond de montagnes." />
     <link rel="icon" href="./assets/tete-alpaga-B4sYTJ9l.png" type="image/png" />
     <title>Alpaga, le client Matrix.</title>
-    <link rel="stylesheet" crossorigin href="./assets/index-DWRMQgFw.css">
+    <script type="module" crossorigin src="./assets/index-CFAUL5bW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DQUF4gMQ.css">
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -134,6 +135,24 @@
           <p>Regroupez vos canaux dans des sections personnelles et gardez vos échanges à portée de main. Les liens vers Visio, Docs et Grist s’ouvrent dans votre navigateur depuis la conversation.</p>
         </section>
 
+        <section id="temoignages" aria-labelledby="titre-temoignages" tabindex="-1">
+          <h2 id="titre-temoignages">Témoignages fictifs</h2>
+          <div class="testimonials">
+            <blockquote>
+              <p>Avant je fais tout avec des <code>curl</code> directement sur l'API Matrix. Maintenant avec Alpaga c'est beaucoup plus pratique.</p>
+            </blockquote>
+            <blockquote>
+              <p>C'est vrai que c'est doux l'alpaga. Nan, sans déconner.</p>
+            </blockquote>
+            <blockquote>
+              <p>Quand j'utilise Alpaga j'ai l'impression d'être aux USA.</p>
+            </blockquote>
+            <blockquote>
+              <p>Je suis venu pour les fils de discussion. Je suis resté pour l’alpaga qui me juge en silence.</p>
+            </blockquote>
+          </div>
+        </section>
+
         <section class="faq" id="faq" aria-labelledby="titre-faq" tabindex="-1">
           <div>
             <h2 id="titre-faq">FAQ</h2>
@@ -163,5 +182,22 @@
         </section>
       </div>
     </main>
+
+    <dialog class="screenshot-viewer" aria-label="Capture d’écran agrandie">
+      <div class="screenshot-toolbar">
+        <div class="screenshot-zoom" role="group" aria-label="Zoom de la capture">
+          <button type="button" class="screenshot-control" data-zoom="out" aria-label="Réduire" disabled>−</button>
+          <button type="button" class="screenshot-control" data-zoom="in" aria-label="Agrandir" disabled>+</button>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="screenshot-control" aria-label="Fermer la capture" autofocus>×</button>
+        </form>
+      </div>
+      <div class="screenshot-stage" role="region" aria-label="Image en pleine résolution" tabindex="0">
+        <div class="screenshot-content">
+          <img alt="" draggable="false" hidden />
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
