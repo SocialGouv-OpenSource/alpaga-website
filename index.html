@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Alpaga, le client Matrix pour les équipes des ministères. Retrouvez vos équipes, canaux et fils de discussion Tchap sur Mac et Windows." />
     <meta name="theme-color" content="#1d2750" />
-    <link rel="canonical" href="https://gary-van-woerkens.github.io/alpaga-website/" />
+    <link rel="canonical" href="https://socialgouv-opensource.github.io/alpaga-website/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Alpaga" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:url" content="https://gary-van-woerkens.github.io/alpaga-website/" />
+    <meta property="og:url" content="https://socialgouv-opensource.github.io/alpaga-website/" />
     <meta property="og:title" content="Alpaga, le client Matrix." />
     <meta property="og:description" content="Retrouvez vos équipes, canaux et fils de discussion Tchap sur Mac et Windows avec Alpaga, un client Matrix pour les ministères." />
-    <meta property="og:image" content="https://gary-van-woerkens.github.io/alpaga-website/apercu-alpaga.jpg" />
+    <meta property="og:image" content="https://socialgouv-opensource.github.io/alpaga-website/apercu-alpaga.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="L’alpaga à l’air blasé devant son ordinateur orné d’une carotte croquée, sur fond de montagnes." />
-    <link rel="icon" href="./assets/tete-alpaga-B4sYTJ9l.png" type="image/png" />
+    <link rel="icon" href="./favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48" />
     <title>Alpaga, le client Matrix.</title>
     <script type="module" crossorigin src="./assets/index--HwOhk_j.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-kkMdT7fI.css">
@@ -104,10 +104,10 @@
             <figcaption>Captures du mode démo avec des données fictives. Sélectionnez une capture pour l’agrandir.</figcaption>
             <div class="app-previews-grid">
               <a href="./illustrations/capture-ordinateur.webp" aria-label="Agrandir la capture d’Alpaga sur ordinateur">
-                <img src="./illustrations/capture-ordinateur.webp" width="1980" height="1116" loading="lazy" decoding="async" alt="Alpaga sur ordinateur avec les canaux à gauche, la conversation au centre et son fil de réponses à droite." />
+                <img src="./illustrations/capture-ordinateur.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Alpaga sur ordinateur en thème clair, avec la liste des canaux et les fils de discussion récents." />
               </a>
               <a class="app-preview-mobile" href="./illustrations/capture-mobile.webp" aria-label="Agrandir la capture d’Alpaga sur téléphone">
-                <img src="./illustrations/capture-mobile.webp" width="780" height="1488" loading="lazy" decoding="async" alt="Alpaga sur téléphone en thème sombre, avec les équipes, la liste des canaux et les onglets de navigation." />
+                <img src="./illustrations/capture-mobile.webp" width="412" height="839" loading="lazy" decoding="async" alt="Alpaga sur téléphone en thème sombre, avec les équipes, les canaux et les onglets Fils et Mentions." />
               </a>
             </div>
           </figure>
@@ -252,10 +252,13 @@
 
         <section class="download" id="telecharger" aria-labelledby="titre-telecharger" tabindex="-1">
           <h2 id="titre-telecharger">Télécharger Alpaga</h2>
-          <p>Ouvrez une exécution du workflow Build sur GitHub et récupérez l’installateur pour Mac ou Windows dans la liste des artefacts. Un accès au dépôt est requis.</p>
-          <a class="button button--primary" href="https://github.com/gary-van-woerkens/alpaga/actions/workflows/build.yml">
+          <a class="button button--primary" href="https://github.com/SocialGouv-OpenSource/alpaga-website/releases/latest/download/Alpaga-macOS.dmg">
             <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAoCAYAAACWwljjAAADYklEQVR4Ac3BTYjUZRwA4Od9///ZdkbbdldJwqFLUF2CCAwziD7WCoLSQ9DBIhKpoEvQx8HACDoEEXSIjtkHXbpEIBEEHYLotBT2gbYFUV0MtVTcZXdm3hZ+writ7rozK/U8aWLzdv8n2fpKhpQNbwL34SYUQ6oNp4G3sBvH8RIOGkI2mEq4GXdiFFvxKMaF2gCy4TRQMCs0MSJ0DSAbTBLm0UESZtERigFkg0lCV8hCBx1DyIaTkNET5jBvCNlgilCELMxjzhCy4SUkoWtI2WCKUIQkFEPKBtOzVBI6hpQNpggJyTrKhpOss2wwSchIqKyTbDBFSEIRiiFlq5vEI7jGcjVGkITahT2H19C2itrKrsWbmMKPeArTlqr0NS13APtR40bsx3cuIruwJOzGLmzENnyCXfrGUOur0dD3Bl5GA3N4ELdZQXZhRfgc3wgL2Ir38aJwCiP6NmBBeAfPCqfRxCF8agVVs9W2gj9xGDuwBbPYgCn8hQbuxagwg6/wKvYJpzCGz7APf1hB1Wy1reI3HMZObMJZNHA/rsfVaAizuAcPC6cwhi+wF79bRdVstV2CX/ETpjCOOdTYgoZQsAnXCWdwJb7GY/jVJaiarbZLdBRHcQcmMY8usr4KXXTRxGHswYxLVDVbbWtwBD/gLkwIBQlJ6GAER7EH31mDqtlqW6MZHMbt2IQuCgoKGvgWj2MayRpUzVbbGiX8jO8xhXEUVMiYxl5MI6FYg6rZahtAAzM4gh2YFL7E0/gGCcUa1ZYbw1l0XNwCKhzCaTyEk/gQvwjFANLE5u3OaeEF7MQMnscxyyWhQsa8pRKKlY3iSdyCaXyA4xbV+p7BAWEHDuKY5YrQcWHF6nbjddR4DFfhFYuyvruFE+jgBtQYxRjGMYEJTGIS49iIjWhiBCMYQY0aNSpUqIQHUOOsMIVNFtXCKFrCCBbwBHaihxo9ZGR9BQvoWqoIFbpCjQ4q3CrUwgaMWlQLczgu1JjHNmxzeRQhC8fwt0UZSXgXJzCKMZdXEmrM4T2csahGET7GVuxBjXlkfRWKvh56SEJBz3IFFRISChpoYhZv4yPnpInN2/3LBDLmkZCFJCShoCChoGOphIQsJGShxhU4idPOU1vupP9Qbf0kZKGHgmSpjB4yekJxnn8AF+2/Ys9lDeEAAAAASUVORK5CYII=" width="36" height="40" alt="" />
-            Voir les installateurs
+            Télécharger pour macOS
+          </a>
+          <a class="button button--primary" href="https://github.com/SocialGouv-OpenSource/alpaga-website/releases/latest/download/Alpaga-Windows-x64.msi">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAoCAYAAACWwljjAAADYklEQVR4Ac3BTYjUZRwA4Od9///ZdkbbdldJwqFLUF2CCAwziD7WCoLSQ9DBIhKpoEvQx8HACDoEEXSIjtkHXbpEIBEEHYLotBT2gbYFUV0MtVTcZXdm3hZ+writ7rozK/U8aWLzdv8n2fpKhpQNbwL34SYUQ6oNp4G3sBvH8RIOGkI2mEq4GXdiFFvxKMaF2gCy4TRQMCs0MSJ0DSAbTBLm0UESZtERigFkg0lCV8hCBx1DyIaTkNET5jBvCNlgilCELMxjzhCy4SUkoWtI2WCKUIQkFEPKBtOzVBI6hpQNpggJyTrKhpOss2wwSchIqKyTbDBFSEIRiiFlq5vEI7jGcjVGkITahT2H19C2itrKrsWbmMKPeArTlqr0NS13APtR40bsx3cuIruwJOzGLmzENnyCXfrGUOur0dD3Bl5GA3N4ELdZQXZhRfgc3wgL2Ir38aJwCiP6NmBBeAfPCqfRxCF8agVVs9W2gj9xGDuwBbPYgCn8hQbuxagwg6/wKvYJpzCGz7APf1hB1Wy1reI3HMZObMJZNHA/rsfVaAizuAcPC6cwhi+wF79bRdVstV2CX/ETpjCOOdTYgoZQsAnXCWdwJb7GY/jVJaiarbZLdBRHcQcmMY8usr4KXXTRxGHswYxLVDVbbWtwBD/gLkwIBQlJ6GAER7EH31mDqtlqW6MZHMbt2IQuCgoKGvgWj2MayRpUzVbbGiX8jO8xhXEUVMiYxl5MI6FYg6rZahtAAzM4gh2YFL7E0/gGCcUa1ZYbw1l0XNwCKhzCaTyEk/gQvwjFANLE5u3OaeEF7MQMnscxyyWhQsa8pRKKlY3iSdyCaXyA4xbV+p7BAWEHDuKY5YrQcWHF6nbjddR4DFfhFYuyvruFE+jgBtQYxRjGMYEJTGIS49iIjWhiBCMYQY0aNSpUqIQHUOOsMIVNFtXCKFrCCBbwBHaihxo9ZGR9BQvoWqoIFbpCjQ4q3CrUwgaMWlQLczgu1JjHNmxzeRQhC8fwt0UZSXgXJzCKMZdXEmrM4T2csahGET7GVuxBjXlkfRWKvh56SEJBz3IFFRISChpoYhZv4yPnpInN2/3LBDLmkZCFJCShoCChoGOphIQsJGShxhU4idPOU1vupP9Qbf0kZKGHgmSpjB4yekJxnn8AF+2/Ys9lDeEAAAAASUVORK5CYII=" width="36" height="40" alt="" />
+            Télécharger pour Windows
           </a>
         </section>
       </div>
