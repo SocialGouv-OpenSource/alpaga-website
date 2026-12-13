@@ -1,0 +1,56 @@
+.section-with-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(10rem, 24vw, 15.5rem);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section-art {
+  --art-max-height: 11rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+}
+
+.section-art::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1.25rem -.5rem;
+  background: radial-gradient(ellipse closest-side at 52% 54%, rgb(148 119 200 / 62%), rgb(124 96 175 / 34%) 48%, transparent);
+  pointer-events: none;
+  content: "";
+}
+
+.section-art img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--art-max-height);
+}
+
+.section-art--faq {
+  --art-max-height: 16rem;
+}
+
+.section-art--faq::before {
+  inset: -2.75rem -.75rem;
+  background: radial-gradient(ellipse closest-side at 63% 39%, rgb(155 127 209 / 70%), rgb(130 101 183 / 48%) 56%, transparent);
+}
+
+@media (max-width: 36em) {
+  .section-with-art {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-art {
+    --art-max-height: 9.5rem;
+    justify-self: center;
+    width: min(100%, 14rem);
+  }
+
+  .section-art--faq {
+    --art-max-height: 11rem;
+  }
+}
