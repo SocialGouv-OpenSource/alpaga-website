@@ -1,7 +1,7 @@
 .section-with-art,
 .faq {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(10rem, 24vw, 15.5rem);
+  grid-template-columns: minmax(0, 1fr) var(--art-column, clamp(10rem, 24vw, 15.5rem));
   gap: clamp(1.25rem, 4vw, 2.5rem);
 }
 
@@ -32,6 +32,35 @@
   height: auto;
   max-width: 100%;
   max-height: var(--art-max-height);
+}
+
+.download {
+  --art-column: min(42%, 27rem);
+}
+
+.download:focus-visible {
+  outline: 2px solid transparent;
+}
+
+.download:focus-visible h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--lavender);
+  text-decoration-thickness: .06em;
+  text-underline-offset: .15em;
+}
+
+.section-art--download {
+  --art-max-height: clamp(18rem, 36vw, 27rem);
+}
+
+.section-art--download::before {
+  inset: -1.75rem -1rem;
+}
+
+.section-art--download img {
+  /* Le cadrage suit le cou et écarte l’ordinateur du plan d’origine. */
+  clip-path: polygon(0 0, 100% 0, 100% 79%, 78% 79%, 74% 100%, 0 100%);
+  mask-image: linear-gradient(#000 98%, transparent);
 }
 
 .section-art--faq {
@@ -161,6 +190,11 @@
 
   .faq h2 {
     align-self: center;
+  }
+
+  .section-art--download {
+    --art-max-height: clamp(12.5rem, 61vw, 15.25rem);
+    width: min(100%, 16rem);
   }
 
   .section-art--faq {
