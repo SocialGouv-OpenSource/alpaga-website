@@ -57,7 +57,7 @@
   inset: -1.75rem -1rem;
 }
 
-.section-art--download img {
+.section-art--download img[src$="/alpaga-telechargement.webp"] {
   /* Le cadrage suit le cou et écarte l’ordinateur du plan d’origine. */
   clip-path: polygon(0 0, 100% 0, 100% 79%, 78% 79%, 74% 100%, 0 100%);
   mask-image: linear-gradient(#000 98%, transparent);
