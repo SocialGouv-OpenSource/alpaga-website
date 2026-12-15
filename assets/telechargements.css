@@ -46,6 +46,17 @@
   background-color: #373962;
 }
 
+.download-version {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-block: -.75rem .45rem;
+  color: var(--lavender);
+  font-size: .875rem;
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+
 .download-platforms {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -69,7 +80,8 @@
   text-decoration: none;
 }
 
-.download-platform:is(:hover, :focus-visible) {
+a.download-platform:is(:hover, :focus-visible),
+.download-platform--options:focus-within {
   border-color: var(--lavender);
   background-color: #373962;
 }
@@ -95,6 +107,39 @@
   line-height: 1.25;
 }
 
+.download-platform__options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem;
+  margin-top: .125rem;
+}
+
+.download-platform__options a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: .3rem;
+  border: 1px solid rgb(217 188 255 / 27%);
+  border-radius: .5rem;
+  background: rgb(217 188 255 / 9%);
+  color: var(--white);
+  font-size: .75rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.download-platform__options a:is(:hover, :focus-visible) {
+  border-color: var(--lavender);
+  background: rgb(217 188 255 / 19%);
+}
+
+.download-platform__options a:focus-visible {
+  outline-offset: 2px;
+}
+
 .download-platform__arrow {
   position: absolute;
   top: .65rem;
@@ -106,12 +151,12 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .button--compact,
-  .download-platform {
+  a.download-platform {
     transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
   }
 
   .button--compact:hover,
-  .download-platform:hover {
+  a.download-platform:hover {
     transform: translateY(-2px);
   }
 }
