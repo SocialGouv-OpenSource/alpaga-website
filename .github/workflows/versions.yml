@@ -1,0 +1,73 @@
+# Le site propose toujours la dernière version d'Alpaga (SocialGouv-OpenSource/alpaga#751).
+# Toutes les 15 min, et sur demande : si la version « Latest » du dépôt de l'app a changé,
+# index.html pointe vers ses fichiers, puis le site est republié. Seul index.html est modifié :
+# la source du site est ailleurs. Si sa forme change (plus de « Version X.Y.Z » ni de liens
+# reconnus), le lancement échoue en le disant, au lieu de ne rien faire.
+name: Versions
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: versions
+  cancel-in-progress: false
+
+jobs:
+  suivre:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # committer index.html sur gh-pages, par l'API
+      pages: write # demander la republication
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Mettre à jour les téléchargements
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: SocialGouv-OpenSource/alpaga
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$APP/releases/latest" --jq .tag_name)
+          version=${tag#v}
+          actuelle=$(grep -oE 'Version [0-9]+\.[0-9]+\.[0-9]+' index.html | head -1 | cut -d' ' -f2 || true)
+          if [ -z "$actuelle" ]; then
+            echo "::error::index.html n'a plus de « Version X.Y.Z » : la forme du site a changé, ce workflow est à revoir."
+            exit 1
+          fi
+          motif='https://github\.com/SocialGouv-OpenSource/alpaga(-website)?/releases/(download|tag)/v[0-9]+\.[0-9]+\.[0-9]+'
+          if ! grep -qE "$motif" index.html; then
+            echo "::error::index.html n'a plus de liens de téléchargement reconnus : ce workflow est à revoir."
+            exit 1
+          fi
+          if [ "$actuelle" = "$version" ] && ! grep -q 'alpaga-website/releases/' index.html; then
+            echo "Le site propose déjà la $version."
+            exit 0
+          fi
+          for f in Alpaga-macOS.dmg Alpaga-Windows-x64-setup.exe Alpaga-Linux-x64.AppImage Alpaga-Linux-x64.deb Alpaga-Android.apk; do
+            code=$(curl -s -o /dev/null -I -w '%{http_code}' "https://github.com/$APP/releases/download/$tag/$f")
+            if [ "$code" != 302 ] && [ "$code" != 200 ]; then
+              echo "::error::$f manque dans $tag (HTTP $code) : le site garde la $actuelle."
+              exit 1
+            fi
+          done
+          sed -E -i \
+            -e "s#$motif#https://github.com/$APP/releases/\\2/$tag#g" \
+            -e "s#Version [0-9]+\.[0-9]+\.[0-9]+#Version $version#g" \
+            index.html
+          # Les commits de gh-pages doivent être signés (règle du dépôt) : le commit passe donc par
+          # l'API, que GitHub signe, et non par git push.
+          base64 -w0 index.html > "$RUNNER_TEMP/index.b64"
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/index.html" \
+            -f message="Mettre à jour les téléchargements Alpaga $version" \
+            -f branch=gh-pages \
+            -f sha="$(git rev-parse HEAD:index.html)" \
+            -F content=@"$RUNNER_TEMP/index.b64" \
+            --jq '"Commit \(.commit.sha[0:8]) signé : \(.commit.verification.verified)"'
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '"Republication demandée : \(.status)"' \
+            || echo "::warning::Republication non demandée : le push la lance aussi."
+          echo "Le site propose maintenant la $version (avant : $actuelle)." | tee -a "$GITHUB_STEP_SUMMARY"
