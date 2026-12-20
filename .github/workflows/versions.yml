@@ -59,15 +59,16 @@ jobs:
             -e "s#$motif#https://github.com/$APP/releases/\\2/$tag#g" \
             -e "s#Version [0-9]+\.[0-9]+\.[0-9]+#Version $version#g" \
             index.html
-          # Les commits de gh-pages doivent être signés (règle du dépôt) : le commit passe donc par
-          # l'API, que GitHub signe, et non par git push.
-          base64 -w0 index.html > "$RUNNER_TEMP/index.b64"
-          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/index.html" \
-            -f message="Mettre à jour les téléchargements Alpaga $version" \
-            -f branch=gh-pages \
-            -f sha="$(git rev-parse HEAD:index.html)" \
-            -F content=@"$RUNNER_TEMP/index.b64" \
-            --jq '"Commit \(.commit.sha[0:8]) signé : \(.commit.verification.verified)"'
+          # Les commits de gh-pages doivent être signés (règle du dépôt) : le commit passe par la
+          # mutation createCommitOnBranch, que GitHub signe, et non par git push.
+          jq -n --arg oid "$(git rev-parse HEAD)" --arg c "$(base64 -w0 index.html)" \
+            --arg m "Mettre à jour les téléchargements Alpaga $version" --arg depot "$GITHUB_REPOSITORY" \
+            '{query: "mutation($i: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $i) { commit { oid signature { isValid } } } }",
+              variables: {i: {branch: {repositoryNameWithOwner: $depot, branchName: "gh-pages"},
+                message: {headline: $m}, expectedHeadOid: $oid,
+                fileChanges: {additions: [{path: "index.html", contents: $c}]}}}}' > "$RUNNER_TEMP/commit.json"
+          gh api graphql --input "$RUNNER_TEMP/commit.json" \
+            --jq '.data.createCommitOnBranch.commit | "Commit \(.oid[0:8]), signature valide : \(.signature.isValid)"'
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '"Republication demandée : \(.status)"' \
             || echo "::warning::Republication non demandée : le push la lance aussi."
           echo "Le site propose maintenant la $version (avant : $actuelle)." | tee -a "$GITHUB_STEP_SUMMARY"
