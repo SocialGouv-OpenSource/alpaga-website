@@ -57,6 +57,18 @@
   text-underline-offset: .2em;
 }
 
+.download-policy {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .3em;
+  min-height: 2.75rem;
+  margin-block-start: .45rem;
+  color: var(--lavender);
+  font-size: .875rem;
+  text-underline-offset: .2em;
+}
+
 .download-platforms {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
