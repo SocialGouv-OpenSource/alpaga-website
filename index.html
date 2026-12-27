@@ -22,7 +22,7 @@
     <script type="module" crossorigin src="./assets/index--HwOhk_j.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-kkMdT7fI.css">
     <link rel="stylesheet" href="./assets/sections-illustrees.css?v=5" />
-    <link rel="stylesheet" href="./assets/telechargements.css?v=4" />
+    <link rel="stylesheet" href="./assets/telechargements.css?v=5" />
   </head>
   <body>
     <!-- Icônes Bootstrap Icons v1.13.1 sous licence MIT (assets/icones-plateformes/LICENSE). -->
@@ -304,7 +304,7 @@
                 <span>Puis-je utiliser Alpaga dans un terminal&nbsp;?</span>
                 <span class="faq-toggle" aria-hidden="true"></span>
               </summary>
-              <p>Oui, une version en aperçu est disponible sur Mac Apple Silicon et Linux x86-64. Le <a href="https://github.com/SocialGouv-OpenSource/alpaga/blob/main/tui/README.md">guide du terminal</a> explique comment l’installer, vous connecter et naviguer au clavier.</p>
+              <p>Oui, vous pouvez <a href="#terminal">télécharger la version en aperçu</a> sur Mac Apple Silicon et Linux x86-64. Le <a href="https://github.com/SocialGouv-OpenSource/alpaga/blob/main/tui/README.md">guide du terminal</a> explique comment l’installer, vous connecter et naviguer au clavier.</p>
             </details>
             <details>
               <summary>
@@ -327,12 +327,14 @@
                 <span class="download-platform__system">macOS</span>
                 <span class="download-platform__format">DMG</span>
               </a>
-              <a class="download-platform" href="https://github.com/SocialGouv-OpenSource/alpaga/releases/download/v0.4.27/Alpaga-Windows-x64-setup.exe" aria-label="Télécharger Alpaga pour Windows, fichier EXE x64">
-                <span class="download-platform__arrow" aria-hidden="true">↓</span>
+              <div class="download-platform download-platform--options" role="group" aria-labelledby="titre-windows" aria-describedby="aide-windows">
                 <img src="./assets/icones-plateformes/windows.svg" width="40" height="40" alt="" />
-                <span class="download-platform__system">Windows</span>
-                <span class="download-platform__format">EXE · x64</span>
-              </a>
+                <span class="download-platform__system" id="titre-windows">Windows x64</span>
+                <div class="download-platform__options">
+                  <a href="https://github.com/SocialGouv-OpenSource/alpaga/releases/download/v0.4.27/Alpaga-Windows-x64-setup.exe" aria-label="Télécharger Alpaga pour Windows x64, EXE pour votre session">EXE</a>
+                  <a href="https://github.com/SocialGouv-OpenSource/alpaga/releases/download/v0.4.27/Alpaga-Windows-x64.msi" aria-label="Télécharger Alpaga pour Windows x64, MSI pour tout le poste, droits d’administrateur requis">MSI</a>
+                </div>
+              </div>
               <div class="download-platform download-platform--options" role="group" aria-labelledby="titre-linux">
                 <img src="./assets/icones-plateformes/linux.svg" width="40" height="40" alt="" />
                 <span class="download-platform__system" id="titre-linux">Linux x64</span>
@@ -347,6 +349,27 @@
                 <span class="download-platform__system">Android</span>
                 <span class="download-platform__format">APK · ARM64</span>
               </a>
+            </div>
+            <p class="download-help" id="aide-windows">Sous Windows, choisissez l’EXE pour votre session ou le MSI pour tout le poste. Seul le MSI exige des droits d’administrateur.</p>
+
+            <div class="download-terminal" id="terminal" role="group" aria-labelledby="titre-terminal" tabindex="-1">
+              <h3 id="titre-terminal">
+                Terminal (TUI)
+                <span class="download-preview">Aperçu · <span id="version-tui">v0.4.27</span></span>
+              </h3>
+              <div class="download-platforms">
+                <a class="download-platform" href="https://github.com/SocialGouv-OpenSource/alpaga/releases/download/v0.4.27/alpaga-tui-macos-arm64" aria-label="Télécharger Alpaga pour le terminal (TUI), aperçu pour macOS Apple Silicon">
+                  <span class="download-platform__arrow" aria-hidden="true">↓</span>
+                  <span class="download-platform__system">macOS</span>
+                  <span class="download-platform__format">Apple Silicon</span>
+                </a>
+                <a class="download-platform" href="https://github.com/SocialGouv-OpenSource/alpaga/releases/download/v0.4.27/alpaga-tui-linux-x64" aria-label="Télécharger Alpaga pour le terminal (TUI), aperçu pour Linux x86-64">
+                  <span class="download-platform__arrow" aria-hidden="true">↓</span>
+                  <span class="download-platform__system">Linux</span>
+                  <span class="download-platform__format">x86-64</span>
+                </a>
+              </div>
+              <a class="download-guide" href="https://github.com/SocialGouv-OpenSource/alpaga/blob/main/tui/README.md">Guide d’installation du terminal</a>
             </div>
           </div>
           <div class="section-art section-art--download">

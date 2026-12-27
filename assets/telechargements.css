@@ -46,22 +46,64 @@
   background-color: #373962;
 }
 
-.download-version {
+.page-details .download {
+  padding-block: 2.5rem;
+}
+
+.download-version,
+.download-guide {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  margin-block: -.75rem .45rem;
   color: var(--lavender);
   font-size: .875rem;
   font-weight: 600;
   text-underline-offset: .2em;
 }
 
+.download-version {
+  margin-block: -.75rem .45rem;
+}
+
+.download-platforms,
+.download .download-help,
+.download-terminal {
+  max-width: 26rem;
+}
+
 .download-platforms {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.625rem, 3vw, 1rem);
-  max-width: 24rem;
+}
+
+.download .download-help {
+  margin-top: .875rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.download-terminal {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.download-terminal h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin-bottom: .875rem;
+}
+
+.download-preview {
+  padding: .25rem .625rem;
+  border-radius: .5rem;
+  background: rgb(217 188 255 / 12%);
+  color: var(--lavender);
+  font-size: .8125rem;
+  font-weight: 600;
 }
 
 .download-platform {
@@ -70,7 +112,7 @@
   justify-items: center;
   align-content: center;
   gap: .25rem;
-  padding: 1.125rem .625rem .95rem;
+  padding: .875rem .625rem .75rem;
   border: 1px solid rgb(217 188 255 / 27%);
   border-radius: 1.125rem;
   background: radial-gradient(ellipse at 50% 0%, rgb(183 148 248 / 22%), transparent 76%) #272c50;
@@ -107,6 +149,10 @@ a.download-platform:is(:hover, :focus-visible),
   line-height: 1.25;
 }
 
+.download-platform--options {
+  padding-inline: .25rem;
+}
+
 .download-platform__options {
   display: flex;
   flex-wrap: wrap;
@@ -121,7 +167,7 @@ a.download-platform:is(:hover, :focus-visible),
   justify-content: center;
   min-width: 2.75rem;
   min-height: 2.75rem;
-  padding-inline: .3rem;
+  padding-inline: .2rem;
   border: 1px solid rgb(217 188 255 / 27%);
   border-radius: .5rem;
   background: rgb(217 188 255 / 9%);
