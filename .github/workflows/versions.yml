@@ -32,7 +32,8 @@ jobs:
           APP: SocialGouv-OpenSource/alpaga
         run: |
           set -euo pipefail
-          tag=$(gh api "repos/$APP/releases/latest" --jq .tag_name)
+          publication=$(gh api "repos/$APP/releases/latest")
+          tag=$(jq -er '.tag_name | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))' <<< "$publication")
           version=${tag#v}
           actuelle=$(grep -oE 'Version [0-9]+\.[0-9]+\.[0-9]+' index.html | head -1 | cut -d' ' -f2 || true)
           if [ -z "$actuelle" ]; then
@@ -44,21 +45,39 @@ jobs:
             echo "::error::index.html n'a plus de liens de téléchargement reconnus : ce workflow est à revoir."
             exit 1
           fi
-          if [ "$actuelle" = "$version" ] && ! grep -q 'alpaga-website/releases/' index.html; then
+          # La TUI est jointe après la publication. Garder la dernière paire disponible
+          # et réessayer même si les autres téléchargements sont déjà à jour.
+          tag_tui=$(sed -nE 's#.*id="version-tui">(v[0-9]+\.[0-9]+\.[0-9]+)<.*#\1#p' index.html)
+          if [ -z "$tag_tui" ]; then
+            echo "::error::Version du terminal introuvable dans index.html."
+            exit 1
+          fi
+          if [ "$actuelle" = "$version" ] && [ "$tag_tui" = "$tag" ] && ! grep -q 'alpaga-website/releases/' index.html; then
             echo "Le site propose déjà la $version."
             exit 0
           fi
-          for f in Alpaga-macOS.dmg Alpaga-Windows-x64-setup.exe Alpaga-Linux-x64.AppImage Alpaga-Linux-x64.deb Alpaga-Android.apk; do
+          for f in Alpaga-macOS.dmg Alpaga-Windows-x64-setup.exe Alpaga-Windows-x64.msi Alpaga-Linux-x64.AppImage Alpaga-Linux-x64.deb Alpaga-Android.apk; do
             code=$(curl -s -o /dev/null -I -w '%{http_code}' "https://github.com/$APP/releases/download/$tag/$f")
             if [ "$code" != 302 ] && [ "$code" != 200 ]; then
               echo "::error::$f manque dans $tag (HTTP $code) : le site garde la $actuelle."
               exit 1
             fi
           done
+          if jq -e '[.assets[] | select(.state == "uploaded" and .size > 0) | .name]
+              | index("alpaga-tui-macos-arm64") != null and index("alpaga-tui-linux-x64") != null' <<< "$publication" >/dev/null; then
+            tag_tui=$tag
+          else
+            echo "Terminal en attente pour $tag : le site conserve $tag_tui."
+          fi
           sed -E -i \
-            -e "s#$motif#https://github.com/$APP/releases/\\2/$tag#g" \
+            -e "/alpaga-tui-/!s#$motif#https://github.com/$APP/releases/\\2/$tag#g" \
+            -e "/alpaga-tui-/s#$motif#https://github.com/$APP/releases/\\2/$tag_tui#g" \
+            -e "s#(id=\"version-tui\">)v[0-9]+\.[0-9]+\.[0-9]+<#\\1$tag_tui<#g" \
             -e "s#Version [0-9]+\.[0-9]+\.[0-9]+#Version $version#g" \
             index.html
+          if git diff --quiet -- index.html; then
+            exit 0
+          fi
           # Les commits de gh-pages doivent être signés (règle du dépôt) : le commit passe par la
           # mutation createCommitOnBranch, que GitHub signe, et non par git push.
           jq -n --arg oid "$(git rev-parse HEAD)" --arg c "$(base64 -w0 index.html)" \
@@ -71,4 +90,4 @@ jobs:
             --jq '.data.createCommitOnBranch.commit | "Commit \(.oid[0:8]), signature valide : \(.signature.isValid)"'
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '"Republication demandée : \(.status)"' \
             || echo "::warning::Republication non demandée : le push la lance aussi."
-          echo "Le site propose maintenant la $version (avant : $actuelle)." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Le site propose Alpaga $version et le terminal $tag_tui." | tee -a "$GITHUB_STEP_SUMMARY"
