@@ -1,3 +1,66 @@
+.nouveautes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.25rem 2.25rem;
+}
+
+.nouveautes h2 {
+  margin-bottom: .625rem;
+}
+
+.nouveautes time {
+  display: block;
+  color: #e3e3ff;
+}
+
+.nouveautes a,
+.faq a {
+  color: var(--lavender);
+  text-underline-offset: .2em;
+}
+
+.nouveautes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.nouveautes a:hover,
+.faq a:hover {
+  color: var(--white);
+}
+
+.nouveautes ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #e3e3ff;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.nouveautes li::marker {
+  color: var(--lavender);
+}
+
+.nouveautes strong {
+  color: var(--white);
+}
+
+@media (max-width: 48em) {
+  .nouveautes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 27em) {
+  .site-nav ul {
+    display: flex;
+  }
+}
+
 .section-with-art,
 .faq {
   display: grid;
