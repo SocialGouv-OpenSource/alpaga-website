@@ -120,8 +120,8 @@
           <figure class="app-previews">
             <figcaption>Captures du mode démo avec des données fictives. Sélectionnez une capture pour l’agrandir.</figcaption>
             <div class="app-previews-grid">
-              <a href="./illustrations/capture-ordinateur.webp?v=6" aria-label="Agrandir la capture des canaux en commun sur ordinateur">
-                <img src="./illustrations/capture-ordinateur.webp?v=6" width="1280" height="720" loading="lazy" decoding="async" alt="La fiche de Nadia affiche deux canaux en commun. Le cadre violet indique que la touche Entrée ouvrira #support-utilisateurs depuis #général." />
+              <a href="./illustrations/capture-ordinateur.webp?v=7" aria-label="Agrandir la capture du panneau Rappels sur ordinateur">
+                <img src="./illustrations/capture-ordinateur.webp?v=7" width="1280" height="720" loading="lazy" decoding="async" alt="Dans le panneau « Rappels », le rappel du sondage de #café est prévu pour demain à 9 h. Le bouton « Reporter… » permet de changer l’heure." />
               </a>
               <a class="app-preview-mobile" href="./illustrations/capture-mobile.webp?v=4" aria-label="Agrandir la capture d’un fil de discussion sur Android">
                 <img src="./illustrations/capture-mobile.webp?v=4" width="824" height="1678" loading="lazy" decoding="async" alt="Sur Android, le bouton « Suivre » se trouve en haut à droite du fil de discussion, au-dessus du message et de ses trois réponses." />
@@ -131,7 +131,7 @@
           <div class="feature-list">
             <div>
               <h3>Équipes et canaux</h3>
-              <p>Retrouvez vos espaces Tchap, vos canaux et vos messages directs. Les conversations non lues apparaissent en tête de liste.</p>
+              <p>Retrouvez vos espaces Tchap, vos canaux et vos messages directs. Les conversations non lues apparaissent en tête de liste. Sur ordinateur, <kbd>F6</kbd> passe à la zone suivante et <kbd>Maj + F6</kbd> à la précédente. Sur Mac, ajoutez <kbd>fn</kbd> si nécessaire.</p>
             </div>
             <div>
               <h3>Fils de discussion</h3>
@@ -151,11 +151,11 @@
             <a href="https://github.com/SocialGouv-OpenSource/alpaga/releases/latest">Lire les notes de version</a>
           </div>
           <ul>
-            <li><strong>Canaux en commun.</strong> Sélectionnez le nom ou la photo d’une personne, puis ouvrez un canal partagé depuis sa fiche. Si la liste semble incomplète, Alpaga propose «&nbsp;Compléter la liste&nbsp;».</li>
-            <li><strong>Changer de zone.</strong> Sur ordinateur, passez des canaux aux messages puis à la saisie avec <kbd>F6</kbd>. Revenez en arrière avec <kbd>Maj + F6</kbd>. Sur Mac, maintenez aussi <kbd>fn</kbd> si nécessaire.</li>
-            <li><strong>Choisir un canal au clavier.</strong> La liste ne compte plus qu’un arrêt de <kbd>Tab</kbd>. Utilisez <kbd>↑</kbd> et <kbd>↓</kbd> pour la parcourir, <kbd>Début</kbd> ou <kbd>Fin</kbd> pour aller aux extrémités et <kbd>Entrée</kbd> pour ouvrir le canal.</li>
-            <li><strong>Noms identiques.</strong> Dans un même message, deux canaux du même nom cités avec <code>#</code> gardent chacun leur lien. Si vous mentionnez deux personnes du même nom, toutes les deux sont prévenues.</li>
-            <li><strong>Lecteurs d’écran.</strong> Quand vous déplacez ou renommez une section de la liste des canaux, votre lecteur d’écran l’annonce. Dans «&nbsp;Membres&nbsp;», il indique les changements de rôle et les retraits sans vous faire quitter la liste.</li>
+            <li><strong>Rappel manqué.</strong> Il reste en tête de «&nbsp;Rappels&nbsp;» jusqu’à ce que vous l’ouvriez ou le retiriez. Choisissez «&nbsp;Reporter…&nbsp;» pour fixer une autre heure.</li>
+            <li><strong>Créer un lien.</strong> Sélectionnez quelques mots dans la zone de saisie, puis collez une adresse web. Les mots deviennent un lien. Pour revenir au texte initial, utilisez <kbd>Ctrl + Z</kbd> ou <kbd>Commande + Z</kbd> sur Mac.</li>
+            <li><strong>Continuer une liste.</strong> En fin de ligne, <kbd>Maj + Entrée</kbd> ajoute la puce ou le numéro suivant. Sur une ligne vide, le même raccourci termine la liste. Si vous envoyez avec <kbd>Ctrl + Entrée</kbd> ou <kbd>Commande + Entrée</kbd>, utilisez <kbd>Entrée</kbd> seule.</li>
+            <li><strong>Description d’un canal.</strong> Sur ordinateur, cliquez sur la description sous le nom du canal pour la lire en entier. Si la fenêtre est étroite, choisissez «&nbsp;Lire la description&nbsp;» dans le menu du canal.</li>
+            <li><strong>Messages programmés.</strong> Votre lecteur d’écran précise sur quel message chaque bouton agit et annonce les suppressions. Si Alpaga refuse une date ou une heure, il en explique la raison sous le champ.</li>
             <li id="narrateur-windows" tabindex="-1"><strong>Narrateur de Windows.</strong> La saisie après deux ouvertures du menu «&nbsp;Emoji&nbsp;» reste à vérifier. Si elle se bloque, fermez la recherche avec <kbd>Échap</kbd>. Tapez une lettre dans la zone de saisie du canal, effacez-la sans l’envoyer, puis réessayez.</li>
           </ul>
         </section>
@@ -305,13 +305,21 @@
             </details>
             <details>
               <summary>
+                <span>Où retrouver mes rappels&nbsp;?</span>
+                <span class="faq-toggle" aria-hidden="true"></span>
+              </summary>
+              <p>Ouvrez «&nbsp;Rappels&nbsp;» en haut de la liste des canaux sur ordinateur ou dans l’onglet «&nbsp;Compte&nbsp;» sur téléphone. Chaque appareil conserve ses propres rappels.</p>
+              <p>Pour créer un rappel, ouvrez «&nbsp;Plus d’actions&nbsp;» sur le message. Sur téléphone, appuyez longuement sur le message. Choisissez «&nbsp;Me le rappeler…&nbsp;», puis une heure.</p>
+            </details>
+            <details>
+              <summary>
                 <span>Où retrouver un message programmé&nbsp;?</span>
                 <span class="faq-toggle" aria-hidden="true"></span>
               </summary>
               <p>Sur l’ordinateur où vous avez préparé le message, ouvrez «&nbsp;Programmés&nbsp;» dans la colonne de gauche. Vous pouvez l’envoyer immédiatement, le modifier ou le supprimer.</p>
               <p>Pour programmer un envoi, sélectionnez l’horloge à côté d’«&nbsp;Envoyer&nbsp;» et choisissez une heure. Laissez l’ordinateur allumé et Alpaga ouvert à l’heure prévue.</p>
               <p>Quand vous modifiez un message, Alpaga vous avertit s’il est peut-être déjà parti. Dans ce cas, vérifiez la conversation avant de le renvoyer.</p>
-              <p>Les messages programmés restent sur cet ordinateur uniquement. Si vous vous déconnectez, Alpaga les efface.</p>
+              <p>Si des messages sont encore en attente, Alpaga vous demande de confirmer la déconnexion. Vous pouvez les consulter ou annuler la déconnexion. Si vous confirmez, Alpaga les efface.</p>
             </details>
             <details>
               <summary>
