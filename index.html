@@ -120,8 +120,8 @@
           <figure class="app-previews">
             <figcaption>Captures du mode démo avec des données fictives. Sélectionnez une capture pour l’agrandir.</figcaption>
             <div class="app-previews-grid">
-              <a href="./illustrations/capture-ordinateur.webp?v=7" aria-label="Agrandir la capture du panneau Rappels sur ordinateur">
-                <img src="./illustrations/capture-ordinateur.webp?v=7" width="1280" height="720" loading="lazy" decoding="async" alt="Dans le panneau « Rappels », le rappel du sondage de #café est prévu pour demain à 9 h. Le bouton « Reporter… » permet de changer l’heure." />
+              <a href="./illustrations/capture-ordinateur.webp?v=8" aria-label="Agrandir la capture de la liste « Lu par » sur ordinateur">
+                <img src="./illustrations/capture-ordinateur.webp?v=8" width="1280" height="720" loading="lazy" decoding="async" alt="Dans le canal #général, la fenêtre « Lu par » indique pour quatre personnes l’heure de lecture du message, de la plus récente à la plus ancienne." />
               </a>
               <a class="app-preview-mobile" href="./illustrations/capture-mobile.webp?v=4" aria-label="Agrandir la capture d’un fil de discussion sur Android">
                 <img src="./illustrations/capture-mobile.webp?v=4" width="824" height="1678" loading="lazy" decoding="async" alt="Sur Android, le bouton « Suivre » se trouve en haut à droite du fil de discussion, au-dessus du message et de ses trois réponses." />
@@ -151,11 +151,11 @@
             <a href="https://github.com/SocialGouv-OpenSource/alpaga/releases/latest">Lire les notes de version</a>
           </div>
           <ul>
-            <li><strong>Rappel manqué.</strong> Il reste en tête de «&nbsp;Rappels&nbsp;» jusqu’à ce que vous l’ouvriez ou le retiriez. Choisissez «&nbsp;Reporter…&nbsp;» pour fixer une autre heure.</li>
-            <li><strong>Créer un lien.</strong> Sélectionnez quelques mots dans la zone de saisie, puis collez une adresse web. Les mots deviennent un lien. Pour revenir au texte initial, utilisez <kbd>Ctrl + Z</kbd> ou <kbd>Commande + Z</kbd> sur Mac.</li>
-            <li><strong>Continuer une liste.</strong> En fin de ligne, <kbd>Maj + Entrée</kbd> ajoute la puce ou le numéro suivant. Sur une ligne vide, le même raccourci termine la liste. Si vous envoyez avec <kbd>Ctrl + Entrée</kbd> ou <kbd>Commande + Entrée</kbd>, utilisez <kbd>Entrée</kbd> seule.</li>
-            <li><strong>Description d’un canal.</strong> Sur ordinateur, cliquez sur la description sous le nom du canal pour la lire en entier. Si la fenêtre est étroite, choisissez «&nbsp;Lire la description&nbsp;» dans le menu du canal.</li>
-            <li><strong>Messages programmés.</strong> Votre lecteur d’écran précise sur quel message chaque bouton agit et annonce les suppressions. Si Alpaga refuse une date ou une heure, il en explique la raison sous le champ.</li>
+            <li><strong>Qui a lu mon message&nbsp;?</strong> Cliquez sur les avatars à droite du message ou choisissez «&nbsp;Lu par&nbsp;» dans ses actions. La liste indique l’heure de lecture de chaque personne. Les personnes qui ont lu plus loin apparaissent sur un message plus récent.</li>
+            <li><strong>Lien vers une réponse.</strong> Sur ordinateur, un clic sur le lien d’une réponse dans Alpaga ouvre le fil à côté du canal, même dans une autre équipe.</li>
+            <li><strong>Listes de tâches.</strong> Tapez <code style="white-space: nowrap">- [ ] relire</code> pour afficher une case vide ou <code style="white-space: nowrap">- [x] relire</code> pour une case cochée. Pour changer l’état de la tâche, modifiez le message.</li>
+            <li><strong>Rappels et envois programmés.</strong> Si vous programmez un rappel ou un envoi pour l’an prochain, l’année apparaît désormais à côté du jour et du mois.</li>
+            <li><strong>Mise à jour sur Mac.</strong> La version 0.4.40 corrige une cause de blocage au redémarrage. La fenêtre peut encore se figer pendant l’installation de cette version. Le correctif prendra effet à la mise à jour suivante.</li>
             <li id="narrateur-windows" tabindex="-1"><strong>Narrateur de Windows.</strong> La saisie après deux ouvertures du menu «&nbsp;Emoji&nbsp;» reste à vérifier. Si elle se bloque, fermez la recherche avec <kbd>Échap</kbd>. Tapez une lettre dans la zone de saisie du canal, effacez-la sans l’envoyer, puis réessayez.</li>
           </ul>
         </section>
@@ -337,6 +337,7 @@
               <p>Sous Windows, avec l’AppImage Linux et à partir de macOS&nbsp;13.3, Alpaga recherche les mises à jour au démarrage. Vous pouvez aussi ouvrir «&nbsp;À propos d’Alpaga&nbsp;» et choisir «&nbsp;Rechercher une mise à jour&nbsp;».</p>
               <p>Sur Mac, après «&nbsp;Installer et redémarrer&nbsp;», patientez même si la fenêtre se fige à 100&nbsp;%. Le téléchargement est terminé, mais l’installation peut encore être en cours.</p>
               <p>Depuis la version 0.4.35, si Alpaga ne quitte pas, il tente de redémarrer automatiquement 15&nbsp;secondes après la fin de l’installation. Si le blocage persiste malgré cette attente, forcez l’application à quitter, puis rouvrez-la. Inutile de la réinstaller.</p>
+              <p>La fenêtre peut encore se figer en passant de la 0.4.39 à la 0.4.40, car la version déjà installée gère le redémarrage. Le correctif s’appliquera à la mise à jour suivante.</p>
               <p>Sur macOS&nbsp;13.0 à 13.2, sur Android ou avec le paquet DEB, <a href="#telecharger">téléchargez la dernière version</a> et installez-la par-dessus la précédente.</p>
               <p>Sur macOS&nbsp;11 ou 12, n’installez pas la nouvelle version de l’application de bureau. Elle ne s’ouvre pas sur ces systèmes.</p>
             </details>
