@@ -120,8 +120,8 @@
           <figure class="app-previews">
             <figcaption>Captures du mode démo avec des données fictives. Sélectionnez une capture pour l’agrandir.</figcaption>
             <div class="app-previews-grid">
-              <a href="./illustrations/capture-ordinateur.webp?v=3" aria-label="Agrandir la capture des fils de discussion sur ordinateur">
-                <img src="./illustrations/capture-ordinateur.webp?v=3" width="1280" height="720" loading="lazy" decoding="async" alt="Sur ordinateur, « Mes fils » signale deux discussions avec de nouvelles réponses, l’une dans une conversation de groupe et l’autre dans un canal de l’équipe." />
+              <a href="./illustrations/capture-ordinateur.webp?v=4" aria-label="Agrandir la capture de la recherche de fichiers sur ordinateur">
+                <img src="./illustrations/capture-ordinateur.webp?v=4" width="1280" height="720" loading="lazy" decoding="async" alt="Dans le panneau « Fichiers », la recherche « fiche » trouve un PDF grâce à son nom et une image grâce à sa légende. Les deux fichiers viennent d’un autre canal." />
               </a>
               <a class="app-preview-mobile" href="./illustrations/capture-mobile.webp?v=4" aria-label="Agrandir la capture d’un fil de discussion sur Android">
                 <img src="./illustrations/capture-mobile.webp?v=4" width="824" height="1678" loading="lazy" decoding="async" alt="Sur Android, le bouton « Suivre » se trouve en haut à droite du fil de discussion, au-dessus du message et de ses trois réponses." />
@@ -139,7 +139,7 @@
             </div>
             <div>
               <h3>Recherche au clavier</h3>
-              <p>Cherchez une personne ou un message avec <kbd>Ctrl + K</kbd> ou <kbd>Commande + K</kbd> sur Mac. Si la saisie se bloque avec le Narrateur de Windows, fermez la recherche avec <kbd>Échap</kbd>. Tapez une lettre dans la zone de saisie du canal, effacez-la sans l’envoyer, puis relancez la recherche.</p>
+              <p>Ouvrez la recherche avec <kbd>Ctrl + K</kbd>. Pour retrouver un fichier, tapez un mot, puis faites <kbd>Ctrl + Entrée</kbd> et choisissez «&nbsp;Fichiers&nbsp;». Sur Mac, remplacez <kbd>Ctrl</kbd> par <kbd>Commande</kbd>. <a href="#narrateur-windows">Aide pour le Narrateur de Windows</a></p>
             </div>
           </div>
         </section>
@@ -151,19 +151,19 @@
             <a href="https://github.com/SocialGouv-OpenSource/alpaga/releases/latest">Lire les notes de version</a>
           </div>
           <ul>
-            <li><strong>Suivre une discussion sans y écrire.</strong> Ouvrez le fil et choisissez «&nbsp;Suivre ce fil&nbsp;» sur ordinateur ou «&nbsp;Suivre&nbsp;» sur téléphone. Votre choix vaut pour tous vos appareils.</li>
-            <li><strong>Fils récents.</strong> «&nbsp;Tous les fils&nbsp;» affiche les 20 derniers fils actifs de chaque canal de l’équipe ouverte, sans avoir à ouvrir les canaux un par un.</li>
-            <li><strong>Mention de tout le canal.</strong> Dans un canal de 20 membres ou plus, Alpaga vous demande de confirmer l’envoi avant de prévenir tout le monde avec <code>@room</code>.</li>
-            <li><strong>Sur téléphone.</strong> Le dernier message reste visible quand quelqu’un commence à écrire.</li>
-            <li><strong>Narrateur de Windows.</strong> Vous pouvez de nouveau écrire dans «&nbsp;Aller à…&nbsp;» et «&nbsp;Transférer le message&nbsp;». Si la saisie se bloque après deux ouvertures du menu «&nbsp;Emoji&nbsp;», tapez une lettre dans la zone de saisie du canal puis effacez-la sans l’envoyer.</li>
-            <li><strong>Mise à jour sur Mac.</strong> Si Alpaga reste figé après «&nbsp;Installer et redémarrer&nbsp;», forcez l’application à quitter, puis rouvrez-la. La nouvelle version est déjà installée.</li>
+            <li><strong>Recherche de fichiers.</strong> Cherchez un mot du nom ou de la légende d’un fichier dans tous vos canaux. Sélectionnez le résultat pour ouvrir le message. Sur téléphone, la recherche se limite aux messages chargés sur l’appareil.</li>
+            <li><strong>Collage de tableaux.</strong> Copiez des cellules depuis un tableur et collez-les dans un message. Le tableau garde ses lignes et ses colonnes. Pour coller uniquement le texte, utilisez <kbd>Ctrl + Maj + V</kbd> ou <kbd>Commande + Maj + V</kbd> sur Mac.</li>
+            <li><strong>Mentions.</strong> Tapez <code>@</code> et au moins deux lettres pour trouver un contact qui ne fait pas partie du canal. Il ne recevra pas de notification. Si vous en avez le droit, Alpaga vous propose de l’inviter.</li>
+            <li><strong>Forums Tchap.</strong> Dans «&nbsp;Nouveau canal&nbsp;», choisissez «&nbsp;Forum&nbsp;». Les agents de Tchap peuvent le rejoindre sans invitation et lire tout l’historique. Sur Intradef, seuls les agents de ce serveur le peuvent. Un forum n’est pas chiffré. N’y publiez rien de confidentiel.</li>
+            <li><strong>Réunion Visio.</strong> Alpaga attend un instant avant d’annoncer les résultats de la recherche pour laisser le lecteur d’écran terminer sa phrase.</li>
+            <li id="narrateur-windows" tabindex="-1"><strong>Narrateur de Windows.</strong> Si la saisie se bloque après deux ouvertures du menu «&nbsp;Emoji&nbsp;», fermez la recherche avec <kbd>Échap</kbd>. Tapez une lettre dans la zone de saisie du canal, effacez-la sans l’envoyer, puis relancez la recherche.</li>
           </ul>
         </section>
 
         <section class="section-with-art" id="securite" aria-labelledby="titre-securite" tabindex="-1">
           <div>
             <h2 id="titre-securite">Sécurité</h2>
-            <p>La connexion s’effectue sur la page du serveur Tchap, dans votre navigateur. Alpaga prend en charge les conversations chiffrées de bout en bout et chiffre sa base de données locale.</p>
+            <p>La connexion à Tchap se fait dans votre navigateur. Alpaga chiffre sa base de données locale et prend en charge les conversations chiffrées de bout en bout. Les forums Tchap ne sont pas chiffrés.</p>
           </div>
           <div class="section-art">
             <img src="./illustrations/alpaga-securite.webp" width="366" height="540" alt="" loading="lazy" decoding="async" />
