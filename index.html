@@ -120,8 +120,8 @@
           <figure class="app-previews">
             <figcaption>Captures du mode démo avec des données fictives. Sélectionnez une capture pour l’agrandir.</figcaption>
             <div class="app-previews-grid">
-              <a href="./illustrations/capture-ordinateur.webp?v=4" aria-label="Agrandir la capture de la recherche de fichiers sur ordinateur">
-                <img src="./illustrations/capture-ordinateur.webp?v=4" width="1280" height="720" loading="lazy" decoding="async" alt="Dans le panneau « Fichiers », la recherche « fiche » trouve un PDF grâce à son nom et une image grâce à sa légende. Les deux fichiers viennent d’un autre canal." />
+              <a href="./illustrations/capture-ordinateur.webp?v=5" aria-label="Agrandir la capture des messages programmés sur ordinateur">
+                <img src="./illustrations/capture-ordinateur.webp?v=5" width="1280" height="720" loading="lazy" decoding="async" alt="Le panneau « Messages programmés » montre un message prévu pour demain à 9 h. Trois boutons permettent de l’envoyer maintenant, de le modifier ou de le supprimer." />
               </a>
               <a class="app-preview-mobile" href="./illustrations/capture-mobile.webp?v=4" aria-label="Agrandir la capture d’un fil de discussion sur Android">
                 <img src="./illustrations/capture-mobile.webp?v=4" width="824" height="1678" loading="lazy" decoding="async" alt="Sur Android, le bouton « Suivre » se trouve en haut à droite du fil de discussion, au-dessus du message et de ses trois réponses." />
@@ -151,19 +151,20 @@
             <a href="https://github.com/SocialGouv-OpenSource/alpaga/releases/latest">Lire les notes de version</a>
           </div>
           <ul>
-            <li><strong>Recherche de fichiers.</strong> Cherchez un mot du nom ou de la légende d’un fichier dans tous vos canaux. Sélectionnez le résultat pour ouvrir le message. Sur téléphone, la recherche se limite aux messages chargés sur l’appareil.</li>
-            <li><strong>Collage de tableaux.</strong> Copiez des cellules depuis un tableur et collez-les dans un message. Le tableau garde ses lignes et ses colonnes. Pour coller uniquement le texte, utilisez <kbd>Ctrl + Maj + V</kbd> ou <kbd>Commande + Maj + V</kbd> sur Mac.</li>
-            <li><strong>Mentions.</strong> Tapez <code>@</code> et au moins deux lettres pour trouver un contact qui ne fait pas partie du canal. Il ne recevra pas de notification. Si vous en avez le droit, Alpaga vous propose de l’inviter.</li>
-            <li><strong>Forums Tchap.</strong> Dans «&nbsp;Nouveau canal&nbsp;», choisissez «&nbsp;Forum&nbsp;». Les agents de Tchap peuvent le rejoindre sans invitation et lire tout l’historique. Sur Intradef, seuls les agents de ce serveur le peuvent. Un forum n’est pas chiffré. N’y publiez rien de confidentiel.</li>
-            <li><strong>Réunion Visio.</strong> Alpaga attend un instant avant d’annoncer les résultats de la recherche pour laisser le lecteur d’écran terminer sa phrase.</li>
-            <li id="narrateur-windows" tabindex="-1"><strong>Narrateur de Windows.</strong> Si la saisie se bloque après deux ouvertures du menu «&nbsp;Emoji&nbsp;», fermez la recherche avec <kbd>Échap</kbd>. Tapez une lettre dans la zone de saisie du canal, effacez-la sans l’envoyer, puis relancez la recherche.</li>
+            <li><strong>Envoyer plus tard.</strong> Sur ordinateur, écrivez un message et sélectionnez l’horloge à côté d’«&nbsp;Envoyer&nbsp;». À l’heure choisie, l’ordinateur doit être allumé et Alpaga ouvert. Sinon, le message ne part pas et Alpaga vous prévient.</li>
+            <li><strong>Message refusé.</strong> Alpaga vous indique dans quel canal l’envoi a échoué et vous propose «&nbsp;Renvoyer&nbsp;» ou «&nbsp;Supprimer&nbsp;». Les messages suivants partent normalement.</li>
+            <li><strong>Lien vers un canal.</strong> Tapez <code>#</code> et le début du nom, puis choisissez le canal dans la liste. Le lien ne déclenche aucune notification. Même si le canal est privé, tous les lecteurs du message verront son nom.</li>
+            <li><strong>Ordre des équipes.</strong> Sur ordinateur, faites glisser une équipe dans la colonne de gauche ou choisissez «&nbsp;Monter l’équipe&nbsp;» ou «&nbsp;Descendre l’équipe&nbsp;» dans son menu. Votre téléphone reprend cet ordre.</li>
+            <li><strong>Conversations privées.</strong> Pour retirer une conversation lue de la liste sans la quitter, choisissez «&nbsp;Masquer de la liste&nbsp;». Retirez-la d’abord de vos favoris si nécessaire. Elle réapparaît au prochain message ou dès que vous la rouvrez.</li>
+            <li id="narrateur-windows" tabindex="-1"><strong>Narrateur de Windows.</strong> La saisie après deux ouvertures du menu «&nbsp;Emoji&nbsp;» reste à vérifier. Si elle se bloque, fermez la recherche avec <kbd>Échap</kbd>. Tapez une lettre dans la zone de saisie du canal, effacez-la sans l’envoyer, puis réessayez.</li>
           </ul>
         </section>
 
         <section class="section-with-art" id="securite" aria-labelledby="titre-securite" tabindex="-1">
           <div>
             <h2 id="titre-securite">Sécurité</h2>
-            <p>La connexion à Tchap se fait dans votre navigateur. Alpaga chiffre sa base de données locale et prend en charge les conversations chiffrées de bout en bout. Les forums Tchap ne sont pas chiffrés.</p>
+            <p>La connexion à Tchap se fait dans votre navigateur. Alpaga chiffre sa base de données locale et prend en charge les conversations chiffrées de bout en bout.</p>
+            <p>Les forums Tchap ne sont pas chiffrés. Les agents de Tchap peuvent y lire tout l’historique sans invitation. Sur Intradef, seuls les agents de ce serveur y ont accès. N’y publiez rien de confidentiel.</p>
           </div>
           <div class="section-art">
             <img src="./illustrations/alpaga-securite.webp" width="366" height="540" alt="" loading="lazy" decoding="async" />
@@ -301,6 +302,14 @@
                 <span class="faq-toggle" aria-hidden="true"></span>
               </summary>
               <p>Oui. Le mode démo de l’écran de connexion utilise des données fictives et fonctionne hors ligne.</p>
+            </details>
+            <details>
+              <summary>
+                <span>Où retrouver un message programmé&nbsp;?</span>
+                <span class="faq-toggle" aria-hidden="true"></span>
+              </summary>
+              <p>Sur l’ordinateur où vous avez préparé le message, ouvrez «&nbsp;Programmés&nbsp;» dans la colonne de gauche. Vous pouvez l’envoyer immédiatement, le modifier ou le supprimer.</p>
+              <p>Les messages programmés restent sur cet ordinateur uniquement. Si vous vous déconnectez, Alpaga les efface.</p>
             </details>
             <details>
               <summary>
