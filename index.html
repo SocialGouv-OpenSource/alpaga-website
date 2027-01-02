@@ -120,8 +120,8 @@
           <figure class="app-previews">
             <figcaption>Captures du mode démo avec des données fictives. Sélectionnez une capture pour l’agrandir.</figcaption>
             <div class="app-previews-grid">
-              <a href="./illustrations/capture-ordinateur.webp?v=5" aria-label="Agrandir la capture des messages programmés sur ordinateur">
-                <img src="./illustrations/capture-ordinateur.webp?v=5" width="1280" height="720" loading="lazy" decoding="async" alt="Le panneau « Messages programmés » montre un message prévu pour demain à 9 h. Trois boutons permettent de l’envoyer maintenant, de le modifier ou de le supprimer." />
+              <a href="./illustrations/capture-ordinateur.webp?v=6" aria-label="Agrandir la capture des canaux en commun sur ordinateur">
+                <img src="./illustrations/capture-ordinateur.webp?v=6" width="1280" height="720" loading="lazy" decoding="async" alt="La fiche de Nadia affiche deux canaux en commun. Le cadre violet indique que la touche Entrée ouvrira #support-utilisateurs depuis #général." />
               </a>
               <a class="app-preview-mobile" href="./illustrations/capture-mobile.webp?v=4" aria-label="Agrandir la capture d’un fil de discussion sur Android">
                 <img src="./illustrations/capture-mobile.webp?v=4" width="824" height="1678" loading="lazy" decoding="async" alt="Sur Android, le bouton « Suivre » se trouve en haut à droite du fil de discussion, au-dessus du message et de ses trois réponses." />
@@ -151,11 +151,11 @@
             <a href="https://github.com/SocialGouv-OpenSource/alpaga/releases/latest">Lire les notes de version</a>
           </div>
           <ul>
-            <li><strong>Envoyer plus tard.</strong> Sur ordinateur, écrivez un message et sélectionnez l’horloge à côté d’«&nbsp;Envoyer&nbsp;». À l’heure choisie, l’ordinateur doit être allumé et Alpaga ouvert. Sinon, le message ne part pas et Alpaga vous prévient.</li>
-            <li><strong>Message refusé.</strong> Alpaga vous indique dans quel canal l’envoi a échoué et vous propose «&nbsp;Renvoyer&nbsp;» ou «&nbsp;Supprimer&nbsp;». Les messages suivants partent normalement.</li>
-            <li><strong>Lien vers un canal.</strong> Tapez <code>#</code> et le début du nom, puis choisissez le canal dans la liste. Le lien ne déclenche aucune notification. Même si le canal est privé, tous les lecteurs du message verront son nom.</li>
-            <li><strong>Ordre des équipes.</strong> Sur ordinateur, faites glisser une équipe dans la colonne de gauche ou choisissez «&nbsp;Monter l’équipe&nbsp;» ou «&nbsp;Descendre l’équipe&nbsp;» dans son menu. Votre téléphone reprend cet ordre.</li>
-            <li><strong>Conversations privées.</strong> Pour retirer une conversation lue de la liste sans la quitter, choisissez «&nbsp;Masquer de la liste&nbsp;». Retirez-la d’abord de vos favoris si nécessaire. Elle réapparaît au prochain message ou dès que vous la rouvrez.</li>
+            <li><strong>Canaux en commun.</strong> Sélectionnez le nom ou la photo d’une personne, puis ouvrez un canal partagé depuis sa fiche. Si la liste semble incomplète, Alpaga propose «&nbsp;Compléter la liste&nbsp;».</li>
+            <li><strong>Changer de zone.</strong> Sur ordinateur, passez des canaux aux messages puis à la saisie avec <kbd>F6</kbd>. Revenez en arrière avec <kbd>Maj + F6</kbd>. Sur Mac, maintenez aussi <kbd>fn</kbd> si nécessaire.</li>
+            <li><strong>Choisir un canal au clavier.</strong> La liste ne compte plus qu’un arrêt de <kbd>Tab</kbd>. Utilisez <kbd>↑</kbd> et <kbd>↓</kbd> pour la parcourir, <kbd>Début</kbd> ou <kbd>Fin</kbd> pour aller aux extrémités et <kbd>Entrée</kbd> pour ouvrir le canal.</li>
+            <li><strong>Noms identiques.</strong> Dans un même message, deux canaux du même nom cités avec <code>#</code> gardent chacun leur lien. Si vous mentionnez deux personnes du même nom, toutes les deux sont prévenues.</li>
+            <li><strong>Lecteurs d’écran.</strong> Quand vous déplacez ou renommez une section de la liste des canaux, votre lecteur d’écran l’annonce. Dans «&nbsp;Membres&nbsp;», il indique les changements de rôle et les retraits sans vous faire quitter la liste.</li>
             <li id="narrateur-windows" tabindex="-1"><strong>Narrateur de Windows.</strong> La saisie après deux ouvertures du menu «&nbsp;Emoji&nbsp;» reste à vérifier. Si elle se bloque, fermez la recherche avec <kbd>Échap</kbd>. Tapez une lettre dans la zone de saisie du canal, effacez-la sans l’envoyer, puis réessayez.</li>
           </ul>
         </section>
@@ -309,6 +309,8 @@
                 <span class="faq-toggle" aria-hidden="true"></span>
               </summary>
               <p>Sur l’ordinateur où vous avez préparé le message, ouvrez «&nbsp;Programmés&nbsp;» dans la colonne de gauche. Vous pouvez l’envoyer immédiatement, le modifier ou le supprimer.</p>
+              <p>Pour programmer un envoi, sélectionnez l’horloge à côté d’«&nbsp;Envoyer&nbsp;» et choisissez une heure. Laissez l’ordinateur allumé et Alpaga ouvert à l’heure prévue.</p>
+              <p>Quand vous modifiez un message, Alpaga vous avertit s’il est peut-être déjà parti. Dans ce cas, vérifiez la conversation avant de le renvoyer.</p>
               <p>Les messages programmés restent sur cet ordinateur uniquement. Si vous vous déconnectez, Alpaga les efface.</p>
             </details>
             <details>
